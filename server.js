@@ -25,4 +25,14 @@ app.get("/Todo", async (req, res) => {
   res.json(await Todo.find());
 });
 
-app.listen(process.env.PORT, () => console.log("Server running on port 5000"));
+app.post("/todos", async (req, res) => {
+  const todo = await Todo.create({ text: req.body.text });
+  res.json(todo);
+});
+
+app.delete("/todos/:id", async (req, res) => {
+  await Todo.findByIdAndDelete(req.params.id);
+  res.json({ message: "deleted" });
+});
+
+app.listen(process.env.PORT, () => console.log("Server running on port", process.env.PORT));
